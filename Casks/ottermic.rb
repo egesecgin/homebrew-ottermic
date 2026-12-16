@@ -1,6 +1,6 @@
 cask "ottermic" do
-  version "2.1.1"
-  sha256 "0a5e19450d89eeea6b417a90fc6186972e536f9fe5ec9afb092cf4cc215eaf80"
+  version "2.1.2"
+  sha256 "ddc206c0410bcafc77f74c2f235fe3a46b85cf7b44b7c818e1333b922119a58b"
 
   url "https://github.com/egesecgin/homebrew-ottermic/releases/download/v#{version}/OtterMic.dmg"
   name "OtterMic"
