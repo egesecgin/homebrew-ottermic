@@ -7,12 +7,12 @@ cask "ottermic" do
   desc "Native macOS wireless watch microphone, focus timer, and USB flasher for Waveshare ESP32-S3 AMOLED"
   homepage "https://github.com/egesecgin/homebrew-ottermic"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
   depends_on cask: "blackhole-2ch"
 
   app "OtterMic.app"
 
-  postflight do
+  postflight_steps do
     system_command "/usr/bin/xattr",
                    args: ["-dr", "com.apple.quarantine", "#{appdir}/OtterMic.app"],
                    must_succeed: false
