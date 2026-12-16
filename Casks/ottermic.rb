@@ -13,9 +13,9 @@ cask "ottermic" do
   app "OtterMic.app"
 
   postflight_steps do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/OtterMic.app"],
-                   must_succeed: false
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/OtterMic.app"],
+        must_succeed: false
   end
 
   caveats <<~EOS
