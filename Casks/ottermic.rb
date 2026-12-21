@@ -1,31 +1,33 @@
 cask "ottermic" do
-  version "2.3.1"
-  sha256 "425f816c2d45a366e990e6b574e09e5955b00e74393ab044cebbea0d4d72b233"
+  version "2.4.0"
+  sha256 "28ba08927f1036b3ebb42f81108455e06f33ac95b52b0da22d256c73c628ab9d"
 
-  url "https://github.com/egesecgin/homebrew-ottermic/releases/download/v#{version}/OtterMic.dmg"
-  name "OtterMic"
+  url "https://github.com/egesecgin/homebrew-ottermic/releases/download/v#{version}/SPU.dmg"
+  name "SPU"
   desc "Native macOS wireless watch microphone, focus timer, and USB flasher for Waveshare ESP32-S3 AMOLED"
   homepage "https://github.com/egesecgin/homebrew-ottermic"
 
   depends_on macos: :sonoma
+  depends_on arch: :arm64
   depends_on cask: "blackhole-2ch"
 
-  app "OtterMic.app"
+  app "SPU.app"
 
   postflight_steps do
     run "/usr/bin/xattr",
-        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/OtterMic.app"],
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/SPU.app"],
         must_succeed: false
   end
 
   caveats <<~EOS
-    To set up OtterMic on this Mac and onboard any Waveshare ESP32-S3-Touch-AMOLED-1.75C watch:
-      1. Open OtterMic from /Applications (and reboot once if BlackHole 2ch was newly installed).
+    To set up SPU on this Mac and onboard any Waveshare ESP32-S3-Touch-AMOLED-1.75C watch:
+      1. Open SPU from /Applications (and run `sudo killall coreaudiod` or reboot once if BlackHole 2ch was newly installed).
       2. Plug the watch in via USB-C and click "Onboard & Flash" to flash the bundled firmware in ~8 seconds.
-      3. Grant Bluetooth access (for BLE audio + telemetry) and Accessibility access (for the global ⌃X shortcut).
+      3. Grant Bluetooth access (for BLE audio + telemetry). For WRAT, direct triggering works automatically with no Accessibility permission needed; for other apps, grant Accessibility access for the global ⌃X shortcut.
   EOS
 
   zap trash: [
+    "~/Library/Preferences/com.otteros.spu.plist",
     "~/Library/Preferences/com.otteros.ottermic.plist",
   ]
 end
