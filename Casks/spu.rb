@@ -1,6 +1,6 @@
 cask "spu" do
-  version "2.4.1"
-  sha256 "c764680c826b46e74ad0438e3856969457ba7309cb804c5aa4173e05e7def970"
+  version "2.4.2"
+  sha256 "5b91a5340a2e9707250ab691cf082914c0ed2658e4a369d1538a929b0468befe"
 
   url "https://github.com/egesecgin/homebrew-ottermic/releases/download/v#{version}/SPU.dmg"
   name "SPU"
